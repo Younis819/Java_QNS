@@ -1,0 +1,102 @@
+The Trick: Think in “PAGE = 5 Powers”
+
+Whenever you see page, remember it has 5 core powers:
+
+👉 N A C G V
+
+(Navigate, Act, Check, Get,View)
+
+1️⃣ NAVIGATE (Go somewhere)
+
+👉 “Where do I go?”
+
+page.goto()
+
+page.reload()
+
+page.goBack()
+
+page.goForward()
+
+
+
+2️⃣ ACT (Do something)
+
+👉 “What action do I perform?”
+
+page.locator().click()
+
+page.locator().fill()
+
+page.locator().press('Enter')
+
+page.locator().selectOption()
+
+page.locator().check()
+
+page.locator().uncheck()
+
+page.locator().dragAndDrop()
+
+3.Check
+page.locator().isVisible()
+
+page.locator().isEnabled()
+
+page.locator().isChecked()
+
+4. GET(value extraction)
+page.locator().textContent()
+
+page.locator().innerText()
+
+page.locator().inputValue()
+
+5.Control environment
+
+page.waitForSelector()
+
+page.waitForTimeout()
+
+page.waitForURL()
+
+page.setViewportSize()
+
+page.on() (events)
+
+page.evaluate()
+------------------------------------------------------------
+textContent()-returns the text --String | Null
+innerText() --String
+toHaveText().......matches the exact text
+toContainText()....checks if the text is present
+----------------------------------------------------------------
+Fixtures are predefined reusable setup/objects provided by Playwright Test.
+They help us avoid writing setup code again and again.
+
+👉 Common built-in fixtures:
+browser
+context
+page
+
+----------------------------------------------------------------
+context
+A separate, isolated session inside the browser.
+Each context has its own:
+Cookies
+Local storage
+Cache
+👉 Example:
+
+BrowserContext context = browser.newContext();
+----------------------------------------------------------------
+Page: A single tab inside a browser context.
+This is where actual automation happens
+
+--------------------------------------------------------------------
+Types of assertions?
+
+Auto-waiting Assertions (for UI Elements):They automatically wait until the condition becomes true or the assertion timeout is reached
+
+Non Auto-waiting Assertions (For general validation):These behave like normal assertions and do NOT wait.
+                 
